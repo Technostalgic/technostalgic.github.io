@@ -3,6 +3,7 @@
     --panel: #222;
     --foreground: #a7bbe2;
     --faded: #aabbff7f;
+    --very-faded: #aabbff44;
     --emph: #8cfbf9;
 }
 
@@ -149,6 +150,21 @@ h2 {
     margin-right: auto;
     border-bottom: solid 2px var(--faded);
     margin-bottom: 10px;
+}
+
+@media screen and (min-width: 900px) {
+    main {
+        position: relative;
+    }
+    main::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 3em;
+        bottom: 3em;
+        width: 1px;
+        background: var(--very-faded);
+    }
 }
 
 @media screen and (min-width: 640px) and (max-width: 900px) {
