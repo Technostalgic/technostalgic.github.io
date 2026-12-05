@@ -1,8 +1,9 @@
 :root {
-    --background: #222;
-    --panel: #2A2A2A;
-    --foreground: #FDA;
-    --faded: #FDA4;
+    --background: #111;
+    --panel: #222;
+    --foreground: #a7bbe2;
+    --faded: #aabbff7f;
+    --emph: #8cfbf9;
 }
 
 *,
@@ -19,7 +20,6 @@ main,
 aside,
 footer {
     padding: 1.5em;
-    border: 1px var(--faded) solid;
 }
 
 body {
@@ -36,54 +36,20 @@ footer {
 }
 
 .container {
-    max-width: 1200px;
-    margin: 0 auto;
+    margin: 0;
     background: var(--background);
     display: grid;
-    width: 100vw;
+    width: 100%;
     min-height: 100vh;
     grid-template-columns:
-        1fr 2fr 1fr;
+        1fr minmax(0, 300px) minmax(0, 600px) 1fr;
     grid-template-rows:
-        auto auto 1fr 1fr 1fr auto;
+        auto auto 3fr auto;
     grid-template-areas:
-        "heady     heady     heady"
-        "navbar     navbar     navbar"
-        "aside1    mainy     aside2"
-        "aside1    mainy     aside2"
-        "aside1    mainy     aside2"
-        "footy     footy     footy";
-}
-
-@media screen and (min-width: 640px) and (max-width: 900px) {
-    .container {
-        grid-template-columns:
-            1fr 1fr;
-        grid-template-rows:
-            auto auto auto 1fr auto;
-        grid-template-areas:
-            "heady heady"
-            "navbar navbar"
-            "mainy mainy"
-            "aside1 aside2"
-            "footy footy";
-    }
-}
-
-@media screen and (max-width: 640px) {
-    .container {
-        grid-template-columns:
-            1fr;
-        grid-template-rows:
-            auto auto 1fr auto auto auto;
-        grid-template-areas:
-            "heady"
-            "navbar"
-            "mainy"
-            "aside1"
-            "aside2"
-            "footy";
-    }
+        "heady heady heady heady"
+        "navbar navbar navbar navbar"
+        ". aside mainy ."
+        "footy footy footy footy";
 }
 
 .main-content-link {
@@ -106,6 +72,11 @@ header {
     background: var(--panel);
 }
 
+header h1 {
+    display: inline-block;
+    border-bottom: 2px solid var(--faded);
+}
+
 nav {
     position: sticky;
     top: 0;
@@ -116,6 +87,8 @@ nav {
     align-items: center;
     flex-wrap: wrap;
     padding: 0.5em;
+    border-bottom: 1px solid var(--faded);
+    user-select: none;
 }
 
 nav ul li {
@@ -131,21 +104,21 @@ main {
     grid-area: mainy;
     background: var(--panel);
     max-height: 100%;
+    border-right: 1px solid var(--faded);
 }
 
-#aside1 {
-    grid-area: aside1;
+aside {
+    grid-area: aside;
     background: var(--panel);
-}
-
-#aside2 {
-    grid-area: aside2;
-    background: var(--panel);
+    border-left: 1px solid var(--faded);
 }
 
 footer {
     grid-area: footy;
     background: var(--panel);
+    border-top: 1px solid var(--faded);
+    text-align: left;
+
 }
 
 nav ul {
@@ -162,16 +135,9 @@ img {
 }
 
 a {
-    color: #FFF;
-    text-decoration: underline;
-}
-
-a:visited {
-    color: var(--foreground);
-}
-
-#aside2 ul li {
-    margin-bottom: 10px;
+    color: var(--emph);
+    text-decoration: none;
+    font-weight: bold;
 }
 
 main p {
@@ -179,5 +145,60 @@ main p {
 }
 
 h2 {
+    display: inline-block;
+    margin-right: auto;
+    border-bottom: solid 2px var(--faded);
     margin-bottom: 10px;
+}
+
+@media screen and (min-width: 640px) and (max-width: 900px) {
+    .container {
+        grid-template-columns:
+            1fr 1fr;
+        grid-template-rows:
+            auto auto auto 1fr auto;
+        grid-template-areas:
+            "heady heady"
+            "navbar navbar"
+            "mainy mainy"
+            "aside aside"
+            "footy footy";
+    }
+    main {
+        border: 1px solid var(--faded);
+        margin: 3em 1em 2em 1em;
+        border-radius: 0.25em;
+    }
+    aside {
+        border: 1px solid var(--faded);
+        margin: 0 1em 3em 1em;
+        border-radius: 0.25em;
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .container {
+        grid-template-columns:
+            1fr;
+        grid-template-rows:
+            auto auto auto 1fr auto auto;
+        grid-template-areas:
+            "heady"
+            "navbar"
+            "mainy"
+            "aside"
+            "footy";
+    }
+    main {
+        border: 1px solid var(--faded);
+        border-left: none;
+        border-right: none;
+        margin: 3em 0 2em 0;
+    }
+    aside {
+        border: 1px solid var(--faded);
+        border-left: none;
+        border-right: none;
+        margin: 0 0 3em 0;
+    }
 }
