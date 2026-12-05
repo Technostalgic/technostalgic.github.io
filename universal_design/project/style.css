@@ -1,6 +1,5 @@
 :root {
-    --background: #111;
-    --panel: #222;
+    --panel: #111;
     --foreground: #a7bbe2;
     --faded: #aabbff7f;
     --very-faded: #aabbff44;
@@ -24,7 +23,8 @@ footer {
 }
 
 body {
-  background: var(--background);
+  background: url(./content/starfield.png);
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: monospace;
   font-weight: 300;
@@ -37,20 +37,21 @@ footer {
 }
 
 .container {
-    margin: 0;
-    background: var(--background);
-    display: grid;
-    width: 100%;
-    min-height: 100vh;
-    grid-template-columns:
-        1fr minmax(0, 300px) minmax(0, 600px) 1fr;
-    grid-template-rows:
-        auto auto 3fr auto;
-    grid-template-areas:
-        "heady heady heady heady"
-        "navbar navbar navbar navbar"
-        ". aside mainy ."
-        "footy footy footy footy";
+  margin: 0;
+  background: url(./content/starfield.png);
+  background-attachment: fixed;
+  display: grid;
+  width: 100%;
+  min-height: 100vh;
+  grid-template-columns:
+    1fr minmax(0, 300px) minmax(0, 600px) 1fr;
+  grid-template-rows:
+    auto auto 3fr auto;
+  grid-template-areas:
+    "heady heady heady heady"
+    "navbar navbar navbar navbar"
+    ". aside mainy ."
+    "footy footy footy footy";
 }
 
 .main-content-link {
@@ -90,6 +91,7 @@ nav {
     padding: 0.5em;
     border-bottom: 1px solid var(--faded);
     user-select: none;
+    z-index: 1;
 }
 
 nav ul li {
