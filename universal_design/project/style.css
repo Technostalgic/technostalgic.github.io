@@ -114,6 +114,7 @@ main.solo {
     border-left: 1px solid var(--faded);
 }
 
+main ul li,
 main ol li {
     margin-bottom: 0.75em;
     margin-left: 2em;
