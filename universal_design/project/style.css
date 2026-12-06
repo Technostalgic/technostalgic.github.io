@@ -110,10 +110,23 @@ main {
     border-right: 1px solid var(--faded);
 }
 
+main.solo {
+    border-left: 1px solid var(--faded);
+}
+
+main ol li {
+    margin-bottom: 0.75em;
+    margin-left: 2em;
+}
+
 aside {
     grid-area: aside;
     background: var(--panel);
     border-left: 1px solid var(--faded);
+}
+
+aside ul li {
+    margin-bottom: 1em;
 }
 
 footer {
@@ -140,9 +153,9 @@ img {
 a {
     color: var(--emph);
     text-decoration: none;
-    font-weight: bold;
 }
 
+aside p,
 main p {
     margin-bottom: 10px;
 }
@@ -154,7 +167,22 @@ h2 {
     margin-bottom: 10px;
 }
 
+h3 {
+    display: inline-block;
+    margin-top: 1em;
+    margin-right: auto;
+    border-bottom: solid 2px var(--faded);
+    margin-bottom: 10px;
+}
+
 @media screen and (min-width: 900px) {
+    .container:not(:has(aside)) {
+      grid-template-areas:
+        "heady heady heady heady"
+        "navbar navbar navbar navbar"
+        ". mainy mainy ."
+        "footy footy footy footy";
+    }
     main {
         position: relative;
     }
@@ -166,6 +194,9 @@ h2 {
         bottom: 3em;
         width: 1px;
         background: var(--very-faded);
+    }
+    main.solo::before {
+        width: 0;
     }
 }
 
